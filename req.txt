@@ -6,3 +6,4 @@ xgboost==3.0.0
 shap==0.47.2
 matplotlib==3.10.3
 joblib==1.5.1
+gunicorn==23.0.0
