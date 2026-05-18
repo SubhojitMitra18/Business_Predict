@@ -1,5 +1,10 @@
+# src/explainability.py
+
 from pathlib import Path
 from typing import Optional
+
+import matplotlib
+matplotlib.use("Agg")  # Required for headless servers like Render
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -12,62 +17,69 @@ def create_shap_summary(
     output_path: str = "static/shap_summary.png",
     max_display: int = 10,
 ) -> Optional[str]:
-   
+    """
+    Generate a SHAP summary plot.
+    If SHAP fails on Render, automatically create a feature importance chart.
+    """
+
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    print("Computing SHAP values...")
+    try:
+        print("Generating SHAP summary...")
 
-    # Create SHAP explainer
-    explainer = shap.Explainer(model)
+        # Small sample to reduce memory usage on Render
+        sample = sample_features.sample(
+            n=min(50, len(sample_features)),
+            random_state=42
+        )
 
-    # Use a subset of data for faster computation
-    sample = sample_features.sample(
-        n=min(500, len(sample_features)),
-        random_state=42
-    )
+        explainer = shap.Explainer(model)
+        shap_values = explainer(sample)
 
-    # Compute SHAP values
-    shap_values = explainer(sample)
+        plt.clf()
+        plt.figure(figsize=(10, 6))
 
-    # Create summary plot
-    plt.figure(figsize=(10, 6))
-    shap.summary_plot(
-        shap_values,
-        sample,
-        show=False,
-        max_display=max_display
-    )
+        shap.summary_plot(
+            shap_values,
+            sample,
+            show=False,
+            max_display=max_display
+        )
 
-    plt.tight_layout()
-    plt.savefig(output, dpi=300, bbox_inches="tight")
-    plt.close()
+        plt.tight_layout()
+        plt.savefig(output, dpi=300, bbox_inches="tight")
+        plt.close("all")
 
-    print(f"SHAP summary saved to: {output.resolve()}")
+        print("SHAP plot generated successfully.")
 
-    return str(output)
+    except Exception as e:
+        print(f"SHAP failed on Render: {e}")
+        print("Falling back to XGBoost feature importance plot...")
 
+        plt.clf()
+        plt.figure(figsize=(10, 6))
 
-if __name__ == "__main__":
-    import joblib
+        feature_names = list(sample_features.columns)
+        importances = model.feature_importances_
 
-    model = joblib.load("models/demand_forecast_model.pkl")
+        sorted_idx = importances.argsort()
 
-    df = pd.read_csv("data/supply_chain_data.csv")
+        plt.barh(
+            [feature_names[i] for i in sorted_idx],
+            [importances[i] for i in sorted_idx]
+        )
 
-    feature_columns = [
-        "product_id",
-        "inventory",
-        "lead_time_days",
-        "price",
-        "promotion",
-        "holiday",
-        "supplier_delay",
-        "day_of_week",
-        "month",
-    ]
+        plt.xlabel("Importance")
+        plt.title("Model Feature Importance (Fallback)")
 
-    create_shap_summary(
-        model=model,
-        sample_features=df[feature_columns]
-    )
+        plt.tight_layout()
+        plt.savefig(output, dpi=300, bbox_inches="tight")
+        plt.close("all")
+
+        print("Fallback feature importance plot generated successfully.")
+
+    if output.exists():
+        return output.name  # "shap_summary.png"
+
+    return None
