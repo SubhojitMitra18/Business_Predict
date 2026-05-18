@@ -95,12 +95,11 @@ def index():
 
         # Generate SHAP feature importance chart
         if generate_shap and df is not None:
-            create_shap_summary(
-                model=model,
-                sample_features=df[FEATURE_COLUMNS],
-                output_path="static/shap_summary.png"
-            )
-            shap_image = "shap_summary.png"
+            shap_image = create_shap_summary(
+            model=model,
+            sample_features=df[FEATURE_COLUMNS],
+            output_path="static/shap_summary.png"
+        )
 
     # Render HTML template
     return render_template(
