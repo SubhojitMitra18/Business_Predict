@@ -28,9 +28,6 @@ TARGET_COLUMN = "demand"
 
 
 def load_or_create_data(csv_path: str = "data/supply_chain_data.csv") -> pd.DataFrame:
-    """
-    Load the dataset if it exists; otherwise generate it automatically.
-    """
     path = Path(csv_path)
 
     if not path.exists():
@@ -42,10 +39,6 @@ def load_or_create_data(csv_path: str = "data/supply_chain_data.csv") -> pd.Data
 
 
 def train_model():
-    """
-    Train an XGBoost model to predict product demand.
-    Save the model to models/demand_forecast_model.pkl
-    """
     df = load_or_create_data()
 
     # Time-based split: first 80% for training, last 20% for testing
@@ -101,4 +94,4 @@ def train_model():
 
 
 if __name__ == "__main__":
-    train_model()
+    train_model() 

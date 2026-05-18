@@ -1,5 +1,3 @@
-# app.py
-
 from pathlib import Path
 
 import joblib
@@ -21,10 +19,7 @@ DATA_PATH = Path("data/supply_chain_data.csv")
 
 
 def load_model():
-    """
-    Load the trained XGBoost model.
-    Raise an error if the model file does not exist.
-    """
+ 
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
             "Model not found.\n"
@@ -49,14 +44,10 @@ def load_data():
 model = load_model()
 df = load_data()
 
-
+# localhost:5000/
 @app.route("/", methods=["GET", "POST"])
 def index():
-    """
-    Main dashboard page.
-    Handles user input, simulation, recommendations,
-    executive summary, and optional SHAP explainability.
-    """
+  
     result = None
     recommendations = []
     executive_summary = ""

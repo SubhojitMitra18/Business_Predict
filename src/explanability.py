@@ -1,5 +1,3 @@
-# src/explainability.py
-
 from pathlib import Path
 from typing import Optional
 
@@ -14,26 +12,7 @@ def create_shap_summary(
     output_path: str = "static/shap_summary.png",
     max_display: int = 10,
 ) -> Optional[str]:
-    """
-    Generate a SHAP summary plot to explain feature importance.
-
-    Parameters
-    ----------
-    model : trained XGBoost model
-    sample_features : pd.DataFrame
-        Feature dataset used to compute SHAP values
-    output_path : str
-        Where to save the generated image
-    max_display : int
-        Maximum number of features to display
-
-    Returns
-    -------
-    str
-        Path to the saved image
-    """
-
-    # Ensure output directory exists
+   
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
 
@@ -70,7 +49,6 @@ def create_shap_summary(
 
 
 if __name__ == "__main__":
-    # Optional standalone test
     import joblib
 
     model = joblib.load("models/demand_forecast_model.pkl")

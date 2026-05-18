@@ -1,23 +1,8 @@
-# src/recommender.py
-
 from typing import Dict, List
 
 
 def generate_recommendations(simulation_result: Dict) -> List[str]:
-    """
-    Generate business recommendations based on the simulation results.
-
-    Input Example:
-    {
-        "predicted_demand": 185.4,
-        "stockout_risk": True,
-        "estimated_revenue": 8343.0,
-        "inventory_gap": 65.4
-    }
-
-    Returns:
-        List[str] containing actionable recommendations.
-    """
+    
 
     recommendations = []
 

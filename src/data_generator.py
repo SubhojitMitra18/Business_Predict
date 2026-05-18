@@ -1,9 +1,6 @@
-# src/data_generator.py
-
 import numpy as np
 import pandas as pd
 from pathlib import Path
-
 
 def generate_synthetic_data(
     n_days: int = 730,
@@ -11,8 +8,6 @@ def generate_synthetic_data(
     random_state: int = 42
 ) -> pd.DataFrame:
     """
-    Generate realistic synthetic supply chain data for multiple products.
-
     Output columns:
     - date
     - product_id
@@ -102,9 +97,6 @@ def generate_synthetic_data(
 
 
 def save_dataset(output_path: str = "data/supply_chain_data.csv") -> pd.DataFrame:
-    """
-    Generate and save the synthetic dataset to CSV.
-    """
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
 

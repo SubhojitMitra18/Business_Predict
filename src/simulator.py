@@ -1,5 +1,3 @@
-# src/simulator.py
-
 from typing import Dict, Any
 import pandas as pd
 
@@ -16,31 +14,7 @@ def simulate_scenario(
     day_of_week: int = 0,
     month: int = 1,
 ) -> Dict[str, Any]:
-    """
-    Simulate a business scenario and predict future demand.
-
-    Parameters
-    ----------
-    model : trained XGBoost model
-    product_id : int
-    inventory : int
-    lead_time_days : int
-    price : float
-    promotion : int (0 or 1)
-    holiday : int (0 or 1)
-    supplier_delay : int (0 or 1)
-    day_of_week : int (0=Monday, 6=Sunday)
-    month : int (1-12)
-
-    Returns
-    -------
-    dict containing:
-    - predicted_demand
-    - stockout_risk
-    - estimated_revenue
-    - inventory_gap
-    """
-
+    
     # Create a single-row DataFrame using the same feature columns
     features = pd.DataFrame([{
         "product_id": product_id,

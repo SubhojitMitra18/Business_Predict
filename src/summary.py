@@ -7,10 +7,7 @@ def generate_executive_summary(
     simulation_result: Dict,
     recommendations: List[str]
 ) -> str:
-    """
-    Create an executive-friendly narrative summary from
-    the simulation outputs and recommendations.
-    """
+   
 
     predicted_demand = simulation_result["predicted_demand"]
     stockout_risk = simulation_result["stockout_risk"]
@@ -34,7 +31,7 @@ def generate_executive_summary(
     # Build summary
     summary = f"""
 Executive Summary
-=================
+
 
 Predicted demand for the selected scenario is {predicted_demand:.1f} units.
 
